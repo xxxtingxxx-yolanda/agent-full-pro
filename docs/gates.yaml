@@ -1,0 +1,7 @@
+# gates.yaml（占位）
+# Complex 任务请基于 ../templates/gates.template.yaml 自定义门禁。
+
+product_definition: pending
+quality: pending
+user_flow: pending
+closure: pending

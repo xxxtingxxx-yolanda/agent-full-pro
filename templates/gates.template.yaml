@@ -1,0 +1,39 @@
+# gates.template.yaml
+# 规则：每个 gate 都要给出 pass/fail 判定条件与证据来源。
+
+product_definition:
+  required: true
+  pass_when:
+    - PRD 完整
+    - BRD 完整
+  evidence:
+    - docs/PRD.md
+    - docs/BRD.md
+
+quality:
+  required: true
+  pass_when:
+    - flutter analyze 通过
+    - flutter test 通过
+  evidence:
+    - analyze 日志
+    - test 日志
+
+user_flow:
+  required: true
+  pass_when:
+    - 关键路径通过
+    - 异常路径通过
+  evidence:
+    - mobile MCP 记录 或 Android Studio/adb 录屏
+    - integration_test 结果（建议）
+
+closure:
+  required: true
+  pass_when:
+    - 高优先级问题为 0
+    - project_state 已更新
+    - 可回退点存在（建议）
+  evidence:
+    - project_state.md
+    - git commit hash（如有）
